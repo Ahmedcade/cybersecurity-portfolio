@@ -1,0 +1,39 @@
+
+---
+layout: default
+title: Cybersecurity Blog
+permalink: /blog/
+---
+
+<h1>Cybersecurity Blog</h1>
+
+<p>My daily cybersecurity learning, practical
+projects, SOC investigations and technical notes.</p>
+
+<hr>
+
+{% for post in site.posts %}
+
+<article style="margin-bottom: 30px;">
+
+    <h2>
+        <a href="{{ post.url | relative_url }}">
+            {{ post.title }}
+        </a>
+    </h2>
+
+    <p>
+        <small>{{ post.date | date: "%d %B %Y" }}</small>
+    </p>
+
+    <p>{{ post.excerpt }}</p>
+
+    <a href="{{ post.url | relative_url }}">
+        Read full article →
+    </a>
+
+</article>
+
+<hr>
+
+{% endfor %}
