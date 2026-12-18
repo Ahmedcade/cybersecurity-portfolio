@@ -1,0 +1,7 @@
+
+title: "Cybersecurity Portfolio | SOC Analyst Journey"
+description: "My daily cybersecurity learning and SOC Analyst journey"
+theme: minima
+markdown: kramdown
+plugins:
+  - jekyll-feed
