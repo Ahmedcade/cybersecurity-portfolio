@@ -5,220 +5,486 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Cybersecurity Portfolio | SOC Analyst Journey</title>
+<title>Ahmed | Cybersecurity Portfolio</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #071426;
-            color: white;
-            line-height: 1.7;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        header {
-            padding: 25px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #0d1b2a;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
+header {
+    background: #0d1b2a;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #1e3a55;
+}
 
-        nav a:hover {
-            color: #38bdf8;
-        }
+header h2 {
+    color: #38bdf8;
+    font-size: 21px;
+}
 
-        .hero {
-            padding: 100px 8%;
-            text-align: center;
-        }
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
 
-        .hero h1 {
-            font-size: 42px;
-            color: #38bdf8;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
 
-        .hero p {
-            margin: 20px auto;
-            max-width: 650px;
-            color: #cbd5e1;
-        }
+nav a:hover {
+    color: #38bdf8;
+}
 
-        .button {
-            display: inline-block;
-            background: #0284c7;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 6px;
-            text-decoration: none;
-            margin-top: 15px;
-        }
+.hero {
+    min-height: 480px;
+    padding: 110px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(135deg, #071426, #102c49);
+}
 
-        section {
-            padding: 55px 8%;
-        }
+.tag {
+    color: #38bdf8;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
 
-        h2 {
-            color: #38bdf8;
-            margin-bottom: 20px;
-        }
+.hero h1 {
+    font-size: clamp(35px, 6vw, 58px);
+    color: white;
+    line-height: 1.2;
+    max-width: 800px;
+}
 
-        .card {
-            background: #10243a;
-            padding: 25px;
-            border-radius: 10px;
-            margin: 12px 0;
-        }
+.hero h1 span {
+    color: #38bdf8;
+}
 
-        .post-date {
-            color: #94a3b8;
-            font-size: 14px;
-            margin: 8px 0;
-        }
+.hero p {
+    max-width: 700px;
+    margin: 22px 0;
+    color: #cbd5e1;
+    font-size: 17px;
+}
 
-        .post-link {
-            color: #38bdf8;
-            text-decoration: none;
-            font-weight: bold;
-        }
+.button {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    width: fit-content;
+    margin-right: 10px;
+}
 
-        .post-link:hover {
-            text-decoration: underline;
-        }
+.button:hover {
+    background: #0369a1;
+}
 
-        .card h3 {
-            color: #ffffff;
-        }
+.button.secondary {
+    background: transparent;
+    border: 1px solid #38bdf8;
+}
 
-        .card p {
-            color: #cbd5e1;
-        }
+section {
+    padding: 75px 8%;
+    scroll-margin-top: 75px;
+}
 
-        footer {
-            background: #0d1b2a;
-            text-align: center;
-            padding: 25px;
-            color: #94a3b8;
-        }
+.section-label {
+    color: #38bdf8;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-            }
+section h2 {
+    font-size: 30px;
+    color: white;
+    margin: 8px 0 25px;
+}
 
-            nav a {
-                margin: 5px;
-            }
+.intro, .project-card, .update-card, .skill-card {
+    background: #10243a;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #1e3a55;
+}
 
-            .hero h1 {
-                font-size: 32px;
-            }
-        }
-    </style>
+.intro p {
+    color: #cbd5e1;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.project-card {
+    transition: transform 0.2s;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+}
+
+.project-card h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: #cbd5e1;
+}
+
+.project-type {
+    color: #7dd3fc;
+    font-size: 12px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill {
+    background: #10243a;
+    border: 1px solid #256080;
+    color: #7dd3fc;
+    padding: 9px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+}
+
+.timeline {
+    border-left: 2px solid #0284c7;
+    padding-left: 25px;
+}
+
+.timeline-item {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    background: #38bdf8;
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    color: #38bdf8;
+}
+
+.timeline-item p {
+    color: #cbd5e1;
+}
+
+.update-card {
+    margin-bottom: 18px;
+}
+
+.update-card h3 a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.update-date {
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 12px;
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-box {
+    background: #10243a;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.contact-box a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+footer {
+    background: #0d1b2a;
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+    border-top: 1px solid #1e3a55;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 75px 8%;
+    }
+
+    section {
+        padding: 55px 7%;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h3>🛡 Cybersecurity Portfolio</h3>
+    <h2>🛡 Ahmed | Cybersecurity</h2>
 
     <nav>
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
-        <a href="#blog">Latest Updates</a>
+        <a href="#skills">Skills</a>
+        <a href="#journey">Journey</a>
+        <a href="#updates">Updates</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
 
 <div class="hero">
-    <h1>SOC Analyst Journey</h1>
+
+    <div class="tag">CYBERSECURITY • SOC • NETWORKING</div>
+
+    <h1>
+        Building My Career in
+        <span>Cybersecurity.</span>
+    </h1>
 
     <p>
-        Welcome to my cybersecurity portfolio.
-        I document my practical learning, security
-        investigations, SOC projects and technical skills.
+        Welcome to my professional cybersecurity portfolio.
+        I am documenting my journey through practical SOC labs,
+        security investigations, Linux, networking and cloud security.
     </p>
 
-    <a href="#projects" class="button">
-        Explore My Projects
-    </a>
+    <div>
+        <a href="#projects" class="button">Explore Projects</a>
+
+        <a href="https://github.com/Ahmedcade"
+           class="button secondary"
+           target="_blank">GitHub Profile</a>
+    </div>
+
 </div>
 
 <section id="about">
+
+    <div class="section-label">01 / ABOUT ME</div>
     <h2>About Me</h2>
 
-    <div class="card">
+    <div class="intro">
         <p>
-            I am a Computing and IT professional developing
-            practical skills in cybersecurity and SOC analysis.
-            My interests include threat detection, incident
-            investigation, network security and cloud security.
+            I am a Computing and IT professional with a background
+            in teaching Computer Science and developing technical skills.
+
+            I am working towards a career in cybersecurity, with a
+            particular interest in SOC analysis, threat detection,
+            incident investigation and network security.
+
+            This portfolio documents my practical learning,
+            technical development and cybersecurity projects.
         </p>
     </div>
+
 </section>
 
 <section id="projects">
+
+    <div class="section-label">02 / PRACTICAL WORK</div>
     <h2>Cybersecurity Projects</h2>
 
-    <div class="card">
-        <h3>SOC Analyst Lab</h3>
-        <p>Security monitoring, Windows logs and incident investigation.</p>
+    <div class="grid">
+
+        <div class="project-card">
+            <span class="project-type">SOC OPERATIONS</span>
+            <h3>SOC Analyst Lab</h3>
+            <p>
+                Developing a practical SOC environment using Azure,
+                Windows event logs, Microsoft Sentinel and
+                security investigations.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <span class="project-type">OPERATING SYSTEM SECURITY</span>
+            <h3>Linux Security</h3>
+            <p>
+                Exploring Linux commands, system processes,
+                file permissions, system logs and security analysis.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <span class="project-type">NETWORK SECURITY</span>
+            <h3>Network Analysis</h3>
+            <p>
+                Practising IP addressing, network discovery,
+                Nmap scanning and network security fundamentals.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <span class="project-type">THREAT INVESTIGATION</span>
+            <h3>Security Investigation</h3>
+            <p>
+                Learning log analysis, PowerShell investigation,
+                threat detection and incident response.
+            </p>
+        </div>
+
     </div>
 
-    <div class="card">
-        <h3>Linux Security</h3>
-        <p>Linux commands, system logs and security analysis.</p>
-    </div>
-
-    <div class="card">
-        <h3>Network Analysis</h3>
-        <p>Network scanning, traffic analysis and investigation.</p>
-    </div>
 </section>
 
-<section id="blog">
+<section id="skills">
 
+    <div class="section-label">03 / TECHNICAL KNOWLEDGE</div>
+    <h2>Tools & Technical Skills</h2>
+
+    <div class="skills">
+        <span class="skill">Microsoft Azure</span>
+        <span class="skill">Microsoft Sentinel</span>
+        <span class="skill">Linux</span>
+        <span class="skill">Windows Event Logs</span>
+        <span class="skill">PowerShell</span>
+        <span class="skill">Python</span>
+        <span class="skill">Networking</span>
+        <span class="skill">Nmap</span>
+        <span class="skill">Wireshark</span>
+        <span class="skill">KQL</span>
+        <span class="skill">CyberChef</span>
+        <span class="skill">Threat Detection</span>
+    </div>
+
+</section>
+
+<section id="journey">
+
+    <div class="section-label">04 / MY DEVELOPMENT</div>
+    <h2>My Cybersecurity Journey</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>Computing & IT Background</h3>
+            <p>
+                Developing knowledge and experience in computing,
+                networking, programming and IT systems.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Cybersecurity Foundations</h3>
+            <p>
+                Learning security principles, network security,
+                Linux and common cyber threats.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>SOC Analyst Practical Lab</h3>
+            <p>
+                Building a SOC lab and exploring Windows logs,
+                Azure and Microsoft Sentinel.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Security Investigation</h3>
+            <p>
+                Developing practical skills in PowerShell,
+                KQL, alert investigation and incident response.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="updates">
+
+    <div class="section-label">05 / LEARNING IN PUBLIC</div>
     <h2>Latest Cybersecurity Updates</h2>
 
-    <p>
-        My daily cybersecurity learning, practical activities,
-        technical tutorials and SOC investigations.
+    <p style="margin-bottom:25px;color:#cbd5e1;">
+        My daily learning notes, practical activities,
+        technical tutorials and security investigations.
     </p>
 
-    {% for post in site.posts %}
+    {% assign sorted_posts = site.posts | sort: "date" | reverse %}
 
-    <div class="card">
+    {% for post in sorted_posts limit:10 %}
+
+    <div class="update-card">
 
         <h3>
-            <a class="post-link"
-               href="{{ post.url | relative_url }}">
+            <a href="{{ post.url | relative_url }}">
                 {{ post.title }}
             </a>
         </h3>
 
-        <div class="post-date">
+        <div class="update-date">
             {{ post.date | date: "%d %B %Y" }}
         </div>
 
         <p>{{ post.excerpt }}</p>
 
-        <a class="post-link"
+        <a class="read-more"
            href="{{ post.url | relative_url }}">
             Read full article →
         </a>
@@ -227,11 +493,9 @@
 
     {% else %}
 
-    <div class="card">
-        <p>
-            No updates published yet.
-            Please check back soon.
-        </p>
+    <div class="update-card">
+        No cybersecurity updates published yet.
+        Please check back soon.
     </div>
 
     {% endfor %}
@@ -239,24 +503,39 @@
 </section>
 
 <section id="contact">
-    <h2>Contact</h2>
 
-    <p>
-        Connect with me through GitHub and LinkedIn.
-    </p>
+    <div class="section-label">06 / LET'S CONNECT</div>
+    <h2>Contact Me</h2>
 
-    <p>
-        GitHub:
-        <a class="post-link"
-           href="https://github.com/Ahmedcade">
-            View my GitHub profile
-        </a>
-    </p>
+    <div class="contact-box">
+
+        <p>
+            I am interested in cybersecurity opportunities,
+            SOC Analyst roles, professional networking
+            and knowledge sharing.
+        </p>
+
+        <p style="margin-top:20px;">
+            GitHub:
+            <a href="https://github.com/Ahmedcade"
+               target="_blank">Ahmedcade</a>
+        </p>
+
+        <p style="margin-top:10px;">
+            LinkedIn:
+            Add your LinkedIn profile link here.
+        </p>
+
+    </div>
+
 </section>
 
 <footer>
-    <p>Cybersecurity Portfolio | SOC Analyst Journey</p>
-    <p>© 2026 All Rights Reserved</p>
+
+    <p>Ahmed | Cybersecurity Portfolio</p>
+    <p>SOC Analyst Journey | Learning, Investigating and Developing</p>
+    <p>© 2026</p>
+
 </footer>
 
 </body>
