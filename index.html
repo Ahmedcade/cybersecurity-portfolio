@@ -575,39 +575,18 @@ footer {
         technical tutorials and security investigations.
     </p>
 
-    {% assign sorted_posts = site.posts | sort: "date" | reverse %}
-
-    {% for post in sorted_posts limit:10 %}
-
-    <div class="update-card">
-
-        <h3>
-            <a href="{{ post.url | relative_url }}">
-                {{ post.title }}
-            </a>
-        </h3>
-
-        <div class="update-date">
-            {{ post.date | date: "%d %B %Y" }}
-        </div>
-
-        <p>{{ post.excerpt }}</p>
-
-        <a class="read-more"
-           href="{{ post.url | relative_url }}">
-            Read full article →
-        </a>
-
-    </div>
-
-    {% else %}
-
-    <div class="update-card">
-       New cybersecurity learning notes and practical
-investigations will be published here soon.
-    </div>
-
-    {% endfor %}
+<div class="update-card">
+    <h3>Cybersecurity Learning & Practical Updates</h3>
+    <p>
+        I am currently developing practical cybersecurity
+        skills through hands-on labs, technical investigations
+        and continuous learning.
+    </p>
+    <p>
+        New articles, project notes and security investigations
+        will be published here soon.
+    </p>
+</div>
 
 </section>
 
