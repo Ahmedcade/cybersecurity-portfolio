@@ -5,34 +5,21 @@ title: Cybersecurity Blog
 permalink: /blog/
 ---
 
-<h1>Cybersecurity Blog</h1>
+# Cybersecurity Blog
 
-<p>My daily cybersecurity learning, practical
-projects, SOC investigations and technical notes.</p>
+My daily cybersecurity learning, practical projects, SOC investigations and technical notes.
 
 <hr>
 
 {% for post in site.posts %}
 
-<article style="margin-bottom: 30px;">
+## [{{ post.title }}]({{ post.url | relative_url }})
 
-    <h2>
-        <a href="{{ post.url | relative_url }}">
-            {{ post.title }}
-        </a>
-    </h2>
+**Date:** {{ post.date | date: "%d %B %Y" }}
 
-    <p>
-        <small>{{ post.date | date: "%d %B %Y" }}</small>
-    </p>
+{{ post.excerpt }}
 
-    <p>{{ post.excerpt }}</p>
-
-    <a href="{{ post.url | relative_url }}">
-        Read full article →
-    </a>
-
-</article>
+[Read full article →]({{ post.url | relative_url }})
 
 <hr>
 
