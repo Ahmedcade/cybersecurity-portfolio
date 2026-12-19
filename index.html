@@ -1,10 +1,15 @@
 
+---
+---
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cybersecurity Portfolio | SOC Analyst Journey</title>
+
     <style>
         * {
             margin: 0;
@@ -16,7 +21,7 @@
             font-family: Arial, sans-serif;
             background: #071426;
             color: white;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         header {
@@ -25,12 +30,18 @@
             justify-content: space-between;
             align-items: center;
             background: #0d1b2a;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         nav a {
             color: white;
             text-decoration: none;
             margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
         }
 
         .hero {
@@ -56,6 +67,7 @@
             padding: 12px 25px;
             border-radius: 6px;
             text-decoration: none;
+            margin-top: 15px;
         }
 
         section {
@@ -74,11 +86,49 @@
             margin: 12px 0;
         }
 
+        .post-date {
+            color: #94a3b8;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        .post-link {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .post-link:hover {
+            text-decoration: underline;
+        }
+
+        .card h3 {
+            color: #ffffff;
+        }
+
+        .card p {
+            color: #cbd5e1;
+        }
+
         footer {
             background: #0d1b2a;
             text-align: center;
             padding: 25px;
             color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
         }
     </style>
 </head>
@@ -87,26 +137,32 @@
 
 <header>
     <h3>🛡 Cybersecurity Portfolio</h3>
+
     <nav>
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
-        <a href="#blog">Blog</a>
+        <a href="#blog">Latest Updates</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
 
 <div class="hero">
     <h1>SOC Analyst Journey</h1>
+
     <p>
         Welcome to my cybersecurity portfolio.
         I document my practical learning, security
         investigations, SOC projects and technical skills.
     </p>
-    <a href="#projects" class="button">Explore My Projects</a>
+
+    <a href="#projects" class="button">
+        Explore My Projects
+    </a>
 </div>
 
 <section id="about">
     <h2>About Me</h2>
+
     <div class="card">
         <p>
             I am a Computing and IT professional developing
@@ -119,14 +175,17 @@
 
 <section id="projects">
     <h2>Cybersecurity Projects</h2>
+
     <div class="card">
         <h3>SOC Analyst Lab</h3>
         <p>Security monitoring, Windows logs and incident investigation.</p>
     </div>
+
     <div class="card">
         <h3>Linux Security</h3>
         <p>Linux commands, system logs and security analysis.</p>
     </div>
+
     <div class="card">
         <h3>Network Analysis</h3>
         <p>Network scanning, traffic analysis and investigation.</p>
@@ -134,16 +193,65 @@
 </section>
 
 <section id="blog">
-    <h2>Cybersecurity Blog</h2>
+
+    <h2>Latest Cybersecurity Updates</h2>
+
+    <p>
+        My daily cybersecurity learning, practical activities,
+        technical tutorials and SOC investigations.
+    </p>
+
+    {% for post in site.posts %}
+
     <div class="card">
-        <h3>My Cybersecurity Learning Journey</h3>
-        <p>Sharing practical knowledge, tutorials and research.</p>
+
+        <h3>
+            <a class="post-link"
+               href="{{ post.url | relative_url }}">
+                {{ post.title }}
+            </a>
+        </h3>
+
+        <div class="post-date">
+            {{ post.date | date: "%d %B %Y" }}
+        </div>
+
+        <p>{{ post.excerpt }}</p>
+
+        <a class="post-link"
+           href="{{ post.url | relative_url }}">
+            Read full article →
+        </a>
+
     </div>
+
+    {% else %}
+
+    <div class="card">
+        <p>
+            No updates published yet.
+            Please check back soon.
+        </p>
+    </div>
+
+    {% endfor %}
+
 </section>
 
 <section id="contact">
     <h2>Contact</h2>
-    <p>Connect with me through GitHub and LinkedIn.</p>
+
+    <p>
+        Connect with me through GitHub and LinkedIn.
+    </p>
+
+    <p>
+        GitHub:
+        <a class="post-link"
+           href="https://github.com/Ahmedcade">
+            View my GitHub profile
+        </a>
+    </p>
 </section>
 
 <footer>
